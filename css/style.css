@@ -615,26 +615,36 @@ nav .language-switch:hover {
     line-height: 1.7;
 }
 
+
 .lectures-list {
-    max-width: 950px;
+    max-width: 1150px;
     margin: 0 auto 80px;
     padding: 0 25px;
-    display: flex;
-    flex-direction: column;
-    gap: 35px;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
 }
 
 .lecture-card {
     background: var(--surface);
     border: 1px solid rgba(96, 165, 250, 0.15);
     border-radius: 16px;
-    padding: 30px;
+    padding: 24px;
     transition: 0.3s;
 }
 
 .lecture-card:hover {
     border-color: var(--blue);
     transform: translateY(-3px);
+}
+
+/* Tablet a mobil */
+@media (max-width: 750px) {
+    .lectures-list {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+    }
 }
 
 .lecture-category {
