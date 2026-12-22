@@ -730,8 +730,8 @@ nav .language-switch:hover {
 }
 
 .profile-photo {
-    width: 150px;
-    height: 150px;
+    width: 220px;
+    height: 220px;
     object-fit: cover;
     border-radius: 20px;
     border: 2px solid var(--blue);
