@@ -4,22 +4,11 @@
 // =====================================
 
 
-// 1. ZJIŠTĚNÍ JAZYKA STRÁNKY
-
-const currentLanguage = document.documentElement.lang || "cs";
-
-
-// 2. ZAPAMATOVÁNÍ JAZYKA
-
-localStorage.setItem("preferredLanguage", currentLanguage);
-
-
-// 3. AUTOMATICKÉ OZNAČENÍ AKTIVNÍ STRÁNKY
+// 1. AUTOMATICKÉ OZNAČENÍ AKTIVNÍ STRÁNKY
 
 const currentPath = window.location.pathname;
 
 document.querySelectorAll("nav a").forEach(link => {
-
     const linkPath = new URL(link.href).pathname;
 
     if (linkPath === currentPath) {
@@ -27,20 +16,43 @@ document.querySelectorAll("nav a").forEach(link => {
     } else {
         link.classList.remove("active");
     }
-
 });
 
 
-// 4. JAZYKOVÝ PŘEPÍNAČ
+// 2. PŘEPÍNÁNÍ JAZYKA SE ZACHOVÁNÍM SEKCE
 
-document.querySelectorAll("[data-language]").forEach(button => {
+const languageLinks = {
+    cs: {
+        home: "/index.html",
+        lectures: "/prednasky.html",
+        notes: "/skripta.html"
+    },
+    en: {
+        home: "/en/index.html",
+        lectures: "/en/lectures.html",
+        notes: "/en/notes.html"
+    }
+};
 
-    button.addEventListener("click", () => {
+const path = window.location.pathname;
 
-        const language = button.dataset.language;
+let currentPage = "home";
 
-        localStorage.setItem("preferredLanguage", language);
+if (path.endsWith("/prednasky.html") ||
+    path.endsWith("/lectures.html")) {
+    currentPage = "lectures";
+}
 
+if (path.endsWith("/skripta.html") ||
+    path.endsWith("/notes.html")) {
+    currentPage = "notes";
+}
+
+document.querySelectorAll("[data-language]").forEach(link => {
+    link.addEventListener("click", () => {
+        const targetLanguage = link.dataset.language;
+        const targetUrl = languageLinks[targetLanguage][currentPage];
+
+        link.href = targetUrl;
     });
-
 });
