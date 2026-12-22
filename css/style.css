@@ -593,3 +593,129 @@ nav .language-switch:hover {
 }
 
 
+/* =====================================
+   PŘEDNÁŠKY
+===================================== */
+
+.lectures-intro {
+    max-width: 900px;
+    margin: 70px auto 45px;
+    padding: 0 25px;
+    text-align: center;
+}
+
+.lectures-intro h1 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+}
+
+.lectures-intro p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.lectures-list {
+    max-width: 950px;
+    margin: 0 auto 80px;
+    padding: 0 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.lecture-card {
+    background: var(--surface);
+    border: 1px solid rgba(96, 165, 250, 0.15);
+    border-radius: 16px;
+    padding: 30px;
+    transition: 0.3s;
+}
+
+.lecture-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-3px);
+}
+
+.lecture-category {
+    display: inline-block;
+    color: var(--blue-light);
+    background: rgba(59, 130, 246, 0.12);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.lecture-date {
+    color: var(--blue-light);
+    margin: 18px 0 8px;
+    font-size: 0.9rem;
+}
+
+.lecture-info h2 {
+    font-size: 1.6rem;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.lecture-event {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.lecture-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #000;
+}
+
+.lecture-video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.lecture-materials {
+    margin-top: 20px;
+}
+
+.pdf-link {
+    display: inline-block;
+    color: var(--blue-light);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 15px;
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.pdf-link:hover {
+    background: rgba(59, 130, 246, 0.15);
+    border-color: var(--blue);
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .lectures-intro {
+        margin-top: 45px;
+    }
+
+    .lectures-intro h1 {
+        font-size: 2.1rem;
+    }
+
+    .lecture-card {
+        padding: 20px;
+    }
+
+    .lecture-info h2 {
+        font-size: 1.3rem;
+    }
+}
+
