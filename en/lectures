@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lectures | Michal Stroff</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <a href="index.html" class="logo">
+                MS<span>.</span>
+            </a>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="lectures.html" class="active">Lectures</a>
+                <a href="notes.html">Study Notes</a>
+
+                <a href="../prednasky.html"
+                   class="language-switch"
+                   data-language="cs">
+                    CZ 🇨🇿
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="lectures-intro">
+            <h1>My Lectures</h1>
+            <p>
+                Recordings of my lectures, academic presentations
+                and accompanying study materials.
+            </p>
+        </section>
+
+        <section class="lectures-list">
+
+            <!-- LECTURE 1 -->
+            <article class="lecture-card">
+
+                <div class="lecture-info">
+
+                    <span class="lecture-category">Workshop</span>
+
+                    <p class="lecture-date">22 August 2026</p>
+
+                    <h2>
+                        A Perturbed Oppenheimer–Snyder Collapse
+                    </h2>
+
+                    <p class="lecture-event">
+                        Workshop of Theoretical Fields
+                    </p>
+
+                    <p class="lecture-description">
+                        This talk explores a perturbed version of the
+                        classical Oppenheimer–Snyder model of
+                        gravitational collapse and discusses the
+                        consequences of introducing a perturbation
+                        to the original model.
+                    </p>
+
+                </div>
+
+                <div class="lecture-video">
+                    <iframe
+                        src="https://www.youtube.com/embed/_xUV55qp0bg"
+                        title="A Perturbed Oppenheimer–Snyder Collapse"
+                        allowfullscreen
+                        loading="lazy">
+                    </iframe>
+                </div>
+
+                <div class="lecture-materials">
+                    <a href="../files/oppenheimer-snyder-workshop.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="pdf-link">
+                        📄 Presentation (PDF)
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- LECTURE 2 -->
+            <article class="lecture-card">
+
+                <div class="lecture-info">
+
+                    <span class="lecture-category">
+                        Student Lectures
+                    </span>
+
+                    <p class="lecture-date">24 March 2026</p>
+
+                    <h2>
+                        The Oppenheimer–Snyder Model of Gravitational
+                        Collapse with a General Initial Velocity
+                    </h2>
+
+                    <p class="lecture-event">
+                        Student Lectures in Theoretical Physics
+                    </p>
+
+                    <p class="lecture-description">
+                        This talk focuses on the Oppenheimer–Snyder
+                        model of gravitational collapse and its
+                        generalisation to an arbitrary initial
+                        velocity. Particular attention is paid to
+                        the influence of initial conditions on the
+                        dynamics of gravitational collapse.
+                    </p>
+
+                </div>
+
+                <div class="lecture-video">
+                    <iframe
+                        src="https://www.youtube.com/embed/gYIHhRkdnwY"
+                        title="The Oppenheimer–Snyder Model of Gravitational Collapse with a General Initial Velocity"
+                        allowfullscreen
+                        loading="lazy">
+                    </iframe>
+                </div>
+
+                <div class="lecture-materials">
+                    <a href="../files/oppenheimer-snyder-studentska-prednaska.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="pdf-link">
+                        📄 Presentation (PDF)
+                    </a>
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Michal Stroff</p>
+    </footer>
+
+    <script src="../js/script.js"></script>
+
+</body>
+</html>
