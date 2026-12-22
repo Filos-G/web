@@ -447,3 +447,149 @@ nav .language-switch:hover {
     color: white;
 }
 
+
+
+/* =================================
+   RESPONSIVE DESIGN - IMPROVEMENTS
+================================= */
+
+/* TABLETY */
+
+@media (max-width: 900px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .hero-content {
+        gap: 20px;
+    }
+
+    .hero-decoration {
+        transform: scale(0.85);
+    }
+
+    .hero h1 {
+        font-size: 52px;
+    }
+
+}
+
+
+/* MOBILNÍ TELEFONY */
+
+@media (max-width: 600px) {
+
+    /* Navigace */
+
+    .navbar {
+        padding: 16px 0;
+    }
+
+    .nav-content {
+        gap: 15px;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    nav .language-switch {
+        padding: 4px 9px;
+    }
+
+
+    /* Úvodní sekce */
+
+    .hero-content {
+        padding-top: 45px;
+        padding-bottom: 45px;
+    }
+
+    .hero h1 {
+        font-size: clamp(36px, 10vw, 48px);
+        letter-spacing: -1.5px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .welcome {
+        font-size: 11px;
+    }
+
+    .hero-decoration {
+        width: 100%;
+        transform: scale(0.8);
+        margin: -25px 0;
+    }
+
+
+    /* Tlačítka */
+
+    .hero-buttons {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .hero-buttons a {
+        text-align: center;
+        width: 100%;
+    }
+
+
+    /* Sekce */
+
+    .section {
+        padding: 50px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .feature-card {
+        padding: 24px;
+    }
+
+
+    /* Patička */
+
+    .footer-content {
+        font-size: 12px;
+    }
+
+}
+
+
+/* MALÉ MOBILY */
+
+@media (max-width: 380px) {
+
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .decoration-card {
+        padding: 28px;
+    }
+
+}
+
+
