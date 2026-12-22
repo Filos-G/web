@@ -1,53 +1,114 @@
+
 <!DOCTYPE html>
 <html lang="cs">
-
 <head>
-	<meta charset="ISO 8859-2">
-	<meta name="description" content="Filos G." />
-	<meta name="robots" content="index,follow" />
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Přednášky | Michal Stroff</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
 
-	<title> Přednášky </title>
-    <link rel="stylesheet" href="./design.css" type="text/css" media="screen" />
-	<link rel="icon" type="image/x-icon" href="integral.png">
-</head> 
-  <body>
-<a class="title" href="./index.html"><h1>Michal Stroff</h1></a>
-<h2>Přednášky</h2>
+<body>
 
- <img class="shirt" src="Snímek obrazovky (443).png" alt="Michal Stroff" width="460" height="280">
+    <header>
+        <nav>
+            <a href="index.html">Úvod</a>
+            <a href="prednasky.html" class="active">Přednášky</a>
+            <a href="skripta.html">Skripta</a>
+            <a href="en/index.html" class="language-switch" data-language="en">
+                EN 🇬🇧
+            </a>
+        </nav>
+    </header>
 
-<h3>SPTF</h3>
-<dl>
- <dt><a class="nav-item nav-link" href="https://www.youtube.com/watch?v=gYIHhRkdnwY" target="_blank"><i class="fa fa-youtube-play"></i></a> Oppenheimerův–Snyderův kolaps (videozáznam)</dt>
- <dt><a class="nav-item nav-link" href="./OS_kolaps__prezentace (1).pdf" target="_blank"><i class="fa fa-file-pdf-o"></i></a> Oppenheimerův–Snyderův kolaps (prezentace)</dt>
- <dt><a class="nav-item nav-link" href="./OS_kolaps__skripta_k_přednášce (1).pdf" target="_blank"><i class="fa fa-file-pdf-o"></i></a> Oppenheimerův–Snyderův kolaps (skripta)</dt>
-    
-</dl>
-<h3>z gymplu</h3>
-<dl>
-	<dt><a class="nav-item nav-link" href="./optika (8).pdf" target="_blank"><i class="fa fa-file-pdf-o"></i></a> Geometrická optika</dt>
-    <dt><a class="nav-item nav-link" href="./Šikmý_vrh_skripta.pdf" target="_blank"><i class="fa fa-file-pdf-o"></i></a> Šikmý vrh</dt>
-    <dt><a class="nav-item nav-link" href="./kvantování_ve_fyzice.pdf" target="_blank"><i class="fa fa-file-pdf-o"></i></a> Kvantování ve fyzice</dt>
-    <dt><a class="nav-item nav-link" href="./MSII_skripta.pdf" target="_blank"><i class="fa fa-file-pdf-o"></i></a> Derivace ve fyzice</dt>
-    <dt><a class="nav-item nav-link" href="./MSII.pdf" target="_blank"><i class="fa fa-file-pdf-o"></i></a> Derivace ve fyzice (prezentace)</dt>
-	<dt> <a class="nav-item nav-link" href="./Symbiosis (1).pdf" target="_blank"><i class="fa fa-file-pdf-o"></i></a> Symbióza prostoru času a hmoty</dt>
-		  
-   </dl>
-<h3>BrNoc</h3>
-<dl>
-  <dt> <a class="nav-item nav-link" href="./antihmota.pdf" target="_blank"><i class="fa fa-file-pdf-o"></i></a> Antihmota</dt>
-  <dt> <a class="nav-item nav-link" href="./Nesrovnalosti_středoškolské_matematiky_a_fyziky.pdf" target="_blank"><i class="fa fa-file-pdf-o"></i></a> Nesrovnalosti středoškolské matematiky a fyziky</dt>
-  <dt> <a class="nav-item nav-link" href="./Proti_proudu_času.pdf" target="_blank"><i class="fa fa-file-pdf-o"></i></a> Proti proudu času</dt>
-</dl>
-<h3>Otevřená věda</h3>
-	<dl>
-		  <dt> <a class="nav-item nav-link" href="./Otevřená_věda_2023.pdf" target="_blank"><i class="fa fa-file-pdf-o"></i></a> Aplikace infračervené spektroskopie v emisní klimatologii</dt>
-	</dl>
-<h3> Mimo fyziku</h3>
-	  <dl>
-		  <dt> <a class="nav-item nav-link" href="./Ancap.pdf" target="_blank"><i class="fa fa-file-pdf-o"></i></a> Anarchokapitalismus</dt>
-	  </dl>
-  </body>
+    <main>
+        <section class="lectures-intro">
+            <h1>Moje přednášky</h1>
+            <p>
+                Záznamy přednášek, odborných vystoupení a doprovodné
+                studijní materiály.
+            </p>
+        </section>
+
+        <section class="lectures-list">
+
+            <!-- PŘEDNÁŠKA 1 -->
+            <article class="lecture-card">
+                <div class="lecture-info">
+                    <span class="lecture-category">Workshop</span>
+
+                    <p class="lecture-date">22. 8. 2026</p>
+
+                    <h2>Pošťouchnutý Oppenheimerův–Snyderův kolaps</h2>
+
+                    <p class="lecture-event">
+                        Workshop teoretické fyziky
+                    </p>
+                </div>
+
+                <div class="lecture-video">
+                    <iframe
+                        src="https://www.youtube.com/embed/_xUV55qp0bg"
+                        title="Pošťouchnutý Oppenheimerův–Snyderův kolaps"
+                        allowfullscreen
+                        loading="lazy">
+                    </iframe>
+                </div>
+
+                <div class="lecture-materials">
+                    <a href="files/oppenheimer-snyder-workshop.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="pdf-link">
+                        📄 Prezentace (PDF)
+                    </a>
+                </div>
+            </article>
+
+            <!-- PŘEDNÁŠKA 2 -->
+            <article class="lecture-card">
+                <div class="lecture-info">
+                    <span class="lecture-category">Studentské přednášky</span>
+
+                    <p class="lecture-date">24. 3. 2026</p>
+
+                    <h2>
+                        Oppenheimerův–Snyderův model gravitačního
+                        kolapsu s obecnou počáteční rychlostí
+                    </h2>
+
+                    <p class="lecture-event">
+                        Studentské přednášky z teoretické fyziky
+                    </p>
+                </div>
+
+                <div class="lecture-video">
+                    <iframe
+                        src="https://www.youtube.com/embed/gYIHhRkdnwY"
+                        title="Oppenheimerův–Snyderův model gravitačního kolapsu s obecnou počáteční rychlostí"
+                        allowfullscreen
+                        loading="lazy">
+                    </iframe>
+                </div>
+
+                <div class="lecture-materials">
+                    <a href="files/oppenheimer-snyder-studentska-prednaska.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="pdf-link">
+                        📄 Prezentace (PDF)
+                    </a>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Michal Stroff</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
 </html>
