@@ -104,4 +104,40 @@ filterButtons.forEach(button => {
     });
 });
 
+// =====================================
+// 4. FILTROVÁNÍ PROJEKTŮ
+// =====================================
 
+const projectFilterButtons = document.querySelectorAll(".project-filter-btn");
+const projectCards = document.querySelectorAll(".project-card");
+
+projectFilterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+
+        const selectedCategory = button.dataset.filter;
+
+        // Označení aktivního tlačítka
+        projectFilterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        // Zobrazení odpovídajících projektů
+        projectCards.forEach(card => {
+
+            const cardCategory = card.dataset.category;
+
+            if (
+                selectedCategory === "all" ||
+                cardCategory === selectedCategory
+            ) {
+                card.classList.remove("hidden");
+            } else {
+                card.classList.add("hidden");
+            }
+
+        });
+
+    });
+});
