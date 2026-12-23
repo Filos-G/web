@@ -1020,3 +1020,117 @@ nav .language-switch:hover {
         font-size: 2.2rem;
     }
 }
+
+/* =====================================
+   ABOUT ME
+===================================== */
+
+.about-section {
+    padding: 70px 25px 90px;
+}
+
+.about-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr;
+    align-items: center;
+    gap: 60px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+}
+
+.about-text h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.about-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.about-contact a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.about-contact a i {
+    color: var(--blue-light);
+    width: 18px;
+    text-align: center;
+}
+
+.about-contact a:hover {
+    color: var(--blue-light);
+}
+
+/* CV PREVIEW */
+
+.about-cv {
+    text-align: center;
+}
+
+.about-cv a {
+    display: block;
+    text-decoration: none;
+    color: var(--blue-light);
+}
+
+.about-cv img {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto 15px;
+
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-cv a:hover img {
+    transform: scale(1.05);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+.about-cv span {
+    font-size: 0.9rem;
+}
+
+.about-cv a:hover span {
+    color: var(--text);
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 28px;
+    }
+
+    .about-text h2 {
+        font-size: 1.7rem;
+    }
+
+    .about-cv img {
+        max-width: 220px;
+    }
+}
