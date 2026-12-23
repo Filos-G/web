@@ -3,7 +3,6 @@
 // MICHAL STROFF - WEBSITE JAVASCRIPT
 // =====================================
 
-
 // 1. AUTOMATICKÉ OZNAČENÍ AKTIVNÍ STRÁNKY
 
 const currentPath = window.location.pathname;
@@ -18,41 +17,49 @@ document.querySelectorAll("nav a").forEach(link => {
     }
 });
 
-
 // 2. PŘEPÍNÁNÍ JAZYKA SE ZACHOVÁNÍM SEKCE
 
-const languageLinks = {
+const routes = {
     cs: {
-        home: "/index.html",
-        lectures: "/prednasky.html",
-        notes: "/skripta.html"
+        home: "index.html",
+        lectures: "prednasky.html",
+        notes: "skripta.html"
     },
     en: {
-        home: "/en/index.html",
-        lectures: "/en/lectures.html",
-        notes: "/en/notes.html"
+        home: "en/index.html",
+        lectures: "en/lectures.html",
+        notes: "en/notes.html"
     }
 };
 
-const path = window.location.pathname;
+const segments = window.location.pathname.split("/").filter(Boolean);
+const filename = segments.at(-1) || "index.html";
 
 let currentPage = "home";
 
-if (path.endsWith("/prednasky.html") ||
-    path.endsWith("/lectures.html")) {
+if (filename === "prednasky.html" || filename === "lectures.html") {
     currentPage = "lectures";
-}
-
-if (path.endsWith("/skripta.html") ||
-    path.endsWith("/notes.html")) {
+} else if (filename === "skripta.html" || filename === "notes.html") {
     currentPage = "notes";
 }
 
-document.querySelectorAll("[data-language]").forEach(link => {
-    link.addEventListener("click", () => {
-        const targetLanguage = link.dataset.language;
-        const targetUrl = languageLinks[targetLanguage][currentPage];
+const baseSegments = segments.slice(0, -1);
 
-        link.href = targetUrl;
+if (baseSegments.at(-1) === "en") {
+    baseSegments.pop();
+}
+
+const basePath = "/" + (baseSegments.length
+    ? baseSegments.join("/") + "/"
+    : "");
+
+document.querySelectorAll("[data-language]").forEach(link => {
+    link.addEventListener("click", event => {
+        event.preventDefault();
+
+        const targetLanguage = link.dataset.language;
+        const targetUrl = basePath + routes[targetLanguage][currentPage];
+
+        window.location.href = targetUrl;
     });
 });
