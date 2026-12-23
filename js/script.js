@@ -63,3 +63,45 @@ document.querySelectorAll("[data-language]").forEach(link => {
         window.location.href = targetUrl;
     });
 });
+
+
+
+// =====================================
+// 3. FILTROVÁNÍ SKRIPT
+// =====================================
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+const noteCards = document.querySelectorAll(".note-card");
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+
+        const selectedCategory = button.dataset.filter;
+
+        // Označení aktivního tlačítka
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        // Zobrazení odpovídajících materiálů
+        noteCards.forEach(card => {
+
+            const cardCategory = card.dataset.category;
+
+            if (
+                selectedCategory === "all" ||
+                cardCategory === selectedCategory
+            ) {
+                card.classList.remove("hidden");
+            } else {
+                card.classList.add("hidden");
+            }
+
+        });
+
+    });
+});
+
+
