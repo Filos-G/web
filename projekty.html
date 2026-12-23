@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projekty | Michal Stroff</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">MS<span>.</span></a>
+
+            <nav>
+                <a href="index.html">Úvod</a>
+                <a href="prednasky.html">Přednášky</a>
+                <a href="skripta.html">Skripta</a>
+                <a href="projekty.html" class="active">Projekty</a>
+                <a href="en/projects.html" class="language-switch" data-language="en">EN 🇬🇧</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="projects-intro">
+            <h1>Projekty</h1>
+            <p>
+                Přehled odborných, výzkumných a technických projektů,
+                na kterých pracuji.
+            </p>
+        </section>
+
+        <section class="projects-filter">
+            <button class="project-filter-btn active" data-filter="all">Vše</button>
+            <button class="project-filter-btn" data-filter="physics">Fyzika</button>
+            <button class="project-filter-btn" data-filter="programming">Programování</button>
+        </section>
+
+        <section class="projects-list">
+
+            <!-- PROJEKT 1 -->
+            <article class="project-card" data-category="physics">
+                <a href="projects/gravitational-collapse.html" class="project-image-link">
+                    <img
+                        src="images/project-oppenheimer.jpg"
+                        alt="Vizualizace gravitačního kolapsu"
+                        class="project-image"
+                    >
+                </a>
+
+                <div class="project-content">
+                    <span class="project-category">Teoretická fyzika</span>
+
+                    <h2>Oppenheimerův–Snyderův gravitační kolaps</h2>
+
+                    <p>
+                        Studium klasického modelu gravitačního kolapsu
+                        a jeho zobecnění na obecné počáteční rychlosti.
+                    </p>
+
+                    <a href="projects/gravitational-collapse.html" class="project-link">
+                        Zobrazit projekt →
+                    </a>
+                </div>
+            </article>
+
+            <!-- PROJEKT 2 -->
+            <article class="project-card" data-category="programming">
+                <a href="projects/numerical-simulations.html" class="project-image-link">
+                    <img
+                        src="images/project-simulations.jpg"
+                        alt="Grafická vizualizace numerické simulace"
+                        class="project-image"
+                    >
+                </a>
+
+                <div class="project-content">
+                    <span class="project-category">Programování</span>
+
+                    <h2>Numerické simulace ve fyzice</h2>
+
+                    <p>
+                        Ukázkový projekt zaměřený na numerické řešení
+                        fyzikálních problémů a vizualizaci získaných výsledků.
+                    </p>
+
+                    <a href="projects/numerical-simulations.html" class="project-link">
+                        Zobrazit projekt →
+                    </a>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Michal Stroff</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
