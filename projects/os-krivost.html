@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vývoj křivosti v Oppenheimerově–Snyderově prostoročase | Michal Stroff</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- MathJax pro vykreslování LaTeX rovnic -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+
+    <script
+        id="MathJax-script"
+        async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="../index.html" class="logo">MS<span>.</span></a>
+
+            <nav>
+                <a href="../index.html">Úvod</a>
+                <a href="../prednasky.html">Přednášky</a>
+                <a href="../skripta.html">Skripta</a>
+                <a href="../projekty.html" class="active">Projekty</a>
+                <a href="../en/projects/gravitational-collapse.html"
+                   class="language-switch"
+                   data-language="en">EN 🇬🇧</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HLAVIČKA PROJEKTU -->
+        <section class="project-detail-intro">
+            <div class="project-detail-container">
+
+                <a href="../projekty.html" class="back-link">
+                    ← Zpět na projekty
+                </a>
+
+                <span class="project-category">Teoretická fyzika · Numerické simulace</span>
+
+                <h1>
+                    Vývoj křivosti v Oppenheimerově–Snyderově prostoročase
+                </h1>
+
+                <p>
+                    Numerická simulace časového vývoje křivosti
+                    v prostoročase popisujícím gravitační kolaps
+                    homogenní kulové oblasti prachu.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- HLAVNÍ OBSAH -->
+        <section class="project-detail-layout">
+
+            <article class="project-detail-content">
+
+                <h2>O projektu</h2>
+
+                <p>
+                    Tento projekt se zabývá studiem časového vývoje
+                    křivosti v rámci Oppenheimerova–Snyderova modelu
+                    gravitačního kolapsu. Cílem je numericky
+                    analyzovat chování geometrických veličin
+                    v průběhu kolapsu a vizualizovat jejich časový vývoj.
+                </p>
+
+                <p>
+                    Simulace je implementována v jazyce Python.
+                    Výsledkem je časový vývoj zvolených veličin,
+                    který umožňuje lépe pochopit geometrické vlastnosti
+                    uvažovaného prostoročasu.
+                </p>
+
+
+                <h2>Teoretické pozadí</h2>
+
+                <p>
+                    Oppenheimerův–Snyderův model popisuje gravitační
+                    kolaps homogenní kulové oblasti prachu.
+                    Využívá přitom symetrii problému a umožňuje
+                    studovat dynamiku kolapsu v rámci obecné relativity.
+                </p>
+
+                <p>
+                    Jednou z veličin, které lze při studiu geometrie
+                    prostoročasu sledovat, je například Kretschmannův
+                    skalár definovaný jako
+                </p>
+
+                <div class="equation">
+                    \[
+                    K = R_{\mu\nu\rho\sigma}
+                    R^{\mu\nu\rho\sigma}.
+                    \]
+                </div>
+
+                <p>
+                    Tato veličina představuje skalární invariant
+                    Riemannova tenzoru křivosti. Její časový vývoj
+                    může sloužit k analýze změn křivosti během
+                    gravitačního kolapsu.
+                </p>
+
+                <p>
+                    <!-- ZDE DOPLŇ PŘESNOU ROVNICI, KTEROU SIMULUJEŠ -->
+                    Konkrétní vztahy použité v simulaci lze uvést
+                    společně s popisem numerického postupu.
+                </p>
+
+
+                <h2>Numerická simulace</h2>
+
+                <p>
+                    Numerická část projektu je realizována v Pythonu.
+                    Zdrojový kód obsahuje výpočty a vizualizaci
+                    časového vývoje sledovaných veličin.
+                </p>
+
+                <a
+                    href="https://github.com/TVUJ-UCET/NAZEV-REPOZITARE"
+                    class="project-code-link"
+                    target="_blank"
+                    rel="noopener">
+
+                    <i class="fa-brands fa-github"></i>
+                    Zobrazit zdrojový kód na GitHubu ↗
+                </a>
+
+
+                <h2>Výsledky</h2>
+
+                <p>
+                    Níže uvedená animace zachycuje časový vývoj
+                    sledované veličiny v průběhu simulace.
+                </p>
+
+            </article>
+
+
+            <!-- VIDEO V POSTRANNÍM PANELU -->
+            <aside class="project-detail-sidebar">
+
+                <div class="project-video-card">
+
+                    <h3>Simulace</h3>
+
+                    <div class="project-video">
+                        <iframe
+                            src="https://www.youtube.com/embed/VIDEO_ID"
+                            title="Simulace vývoje křivosti"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <p>
+                        Animace numerické simulace časového vývoje
+                        křivosti v Oppenheimerově–Snyderově prostoročase.
+                    </p>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>© 2026 Michal Stroff</p>
+    </footer>
+
+    <script src="../js/script.js"></script>
+
+    <!-- Font Awesome pro GitHub ikonu -->
+    <script src="https://kit.fontawesome.com/TVUJ_KIT.js"
+            crossorigin="anonymous"></script>
+
+</body>
+</html>
