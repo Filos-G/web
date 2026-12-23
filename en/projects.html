@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Michal Stroff</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">MS<span>.</span></a>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="lectures.html">Lectures</a>
+                <a href="notes.html">Study Notes</a>
+                <a href="projects.html" class="active">Projects</a>
+                <a href="../projekty.html" class="language-switch" data-language="cs">CZ 🇨🇿</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="projects-intro">
+            <h1>Projects</h1>
+            <p>
+                An overview of academic, research and technical projects
+                I have worked on.
+            </p>
+        </section>
+
+        <section class="projects-filter">
+            <button class="project-filter-btn active" data-filter="all">All</button>
+            <button class="project-filter-btn" data-filter="physics">Physics</button>
+            <button class="project-filter-btn" data-filter="programming">Programming</button>
+        </section>
+
+        <section class="projects-list">
+
+            <!-- PROJECT 1 -->
+            <article class="project-card" data-category="physics">
+                <a href="../projects/gravitational-collapse.html" class="project-image-link">
+                    <img
+                        src="../images/project-oppenheimer.jpg"
+                        alt="Visualisation of gravitational collapse"
+                        class="project-image"
+                    >
+                </a>
+
+                <div class="project-content">
+                    <span class="project-category">Theoretical Physics</span>
+
+                    <h2>Oppenheimer–Snyder Gravitational Collapse</h2>
+
+                    <p>
+                        A study of the classical model of gravitational collapse
+                        and its generalisation to arbitrary initial velocities.
+                    </p>
+
+                    <a href="../projects/gravitational-collapse.html" class="project-link">
+                        View project →
+                    </a>
+                </div>
+            </article>
+
+            <!-- PROJECT 2 -->
+            <article class="project-card" data-category="programming">
+                <a href="../projects/numerical-simulations.html" class="project-image-link">
+                    <img
+                        src="../images/project-simulations.jpg"
+                        alt="Graphical visualisation of a numerical simulation"
+                        class="project-image"
+                    >
+                </a>
+
+                <div class="project-content">
+                    <span class="project-category">Programming</span>
+
+                    <h2>Numerical Simulations in Physics</h2>
+
+                    <p>
+                        A sample project focused on the numerical solution
+                        of physical problems and the visualisation of results.
+                    </p>
+
+                    <a href="../projects/numerical-simulations.html" class="project-link">
+                        View project →
+                    </a>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Michal Stroff</p>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>
