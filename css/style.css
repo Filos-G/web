@@ -1257,22 +1257,19 @@ nav .language-switch:hover {
 }
 
 .project-video {
-    position: relative;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 1 / 1;
     overflow: hidden;
     border-radius: 10px;
     background: #000;
 }
 
-.project-video iframe {
-    position: absolute;
-    inset: 0;
+.project-video video {
+    display: block;
     width: 100%;
     height: 100%;
-    border: 0;
+    object-fit: contain;
 }
-
 .project-video-card p {
     color: var(--text-muted);
     font-size: 0.9rem;
