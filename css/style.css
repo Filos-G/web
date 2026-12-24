@@ -730,8 +730,8 @@ nav .language-switch:hover {
 }
 
 .profile-photo {
-    width: 220px;
-    height: 220px;
+    width: 250px;
+    height: 250px;
     object-fit: cover;
     border-radius: 20px;
     border: 2px solid var(--blue);
@@ -1094,7 +1094,7 @@ nav .language-switch:hover {
 .about-cv img {
     display: block;
     width: 100%;
-    max-width: 260px;
+    max-width: 210px;
     margin: 0 auto 15px;
 
     transition: transform 0.3s ease;
