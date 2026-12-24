@@ -107,12 +107,12 @@
                 <p>
                     Jednou z veličin, které lze při studiu geometrie
                     prostoročasu sledovat, je například Kretschmannův
-                    skalár definovaný jako
+                    invariant definovaný jako
                 </p>
 
                 <div class="equation">
                     \[
-                    K = R_{\mu\nu\rho\sigma}
+                    \mathcal{K} = R_{\mu\nu\rho\sigma}
                     R^{\mu\nu\rho\sigma}.
                     \]
                 </div>
@@ -125,9 +125,26 @@
                 </p>
 
                 <p>
-                    <!-- ZDE DOPLŇ PŘESNOU ROVNICI, KTEROU SIMULUJEŠ -->
-                    Konkrétní vztahy použité v simulaci lze uvést
-                    společně s popisem numerického postupu.
+                Pro Oppenheimerův–Snyderův prostoročas vychází tato veličina jako
+                    \[
+                    \mathcal{K} = \begin{cases}
+                    48M^2/r^6 & \text{vně}\,, \\
+                    60M^2/R^6(\tau) & \text{uvnitř}\,,
+                    \end{cases}
+                    \]
+                kde \(M\) značí hmotnost kolabující prachové koule, \(R\) její časově proměnný obvodový poloměr a \(\tau\) vlastní čas prachových částic. \(r\) je klasický schwarzschildovský 
+                obvodový poloměr. Všimněme si, že Kretschmannův invariant není spojitý na rozhraní vnitřního a vnějšího regionu (budeme ji značit \(\mathcal{B}^3\)), je zde skok
+                    \[
+                    \left[\mathcal{K}\right]_{\mathcal{B}^3} = \frac{12M^2}{R^6(\tau)}\,.
+                    \]
+                </p>
+
+                <p>
+                Jak vidno, při kolapsu Kretschmannův invariant diverguje. Abychom si jeho hodnoty dokázali rozumně znázornit, je dobré tuto nekonečnou škálu stáhnout na konečný, uzavřený intevral.
+                    Zavedeme proto veličinu
+                    \[
+                    z := \frac{2}{\pi}\arctan\frac{\mathcal{K}}{M^{-4}}\,.
+                    \]
                 </p>
 
 
