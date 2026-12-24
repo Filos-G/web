@@ -137,7 +137,7 @@
                 Jak vidno, při kolapsu Kretschmannův invariant diverguje. Abychom si jeho hodnoty dokázali rozumně znázornit, je dobré tuto nekonečnou škálu stáhnout na konečný, uzavřený intevral.
                     Zavedeme proto veličinu
                     \[
-                    z := \frac{2}{\pi}\arctan\frac{\mathcal{K}}{M^{-4}}\,.
+                    \boxed{z := \frac{2}{\pi}\arctan\frac{\mathcal{K}}{M^{-4}}\,.}
                     \]
                     Je vidět, že \(z \in [0,1]\), přičemž daleko od kolabující koule je křivost \(z = 0\) a v bodě prostoročasové singularity vzniklé po kolapsu má zavedená křivost hodnotu \(z = 1\).
                     V simulaci proto zobrazujeme pomocí barevné škály časově závislé prostorové rozložení tohoto křivostního invariantu \(z\).
@@ -174,7 +174,15 @@
                 <p>
                     Numerická část projektu je realizována v Pythonu.
                     Zdrojový kód obsahuje výpočty a vizualizaci
-                    časového vývoje sledovaných veličin.
+                    časového vývoje sledovaných veličin. Kromě veličiny \(z\) je v simulaci znázorněn také povrch prachové koule (červěně) s poloměrem \(R(\tau)\),
+                    který se v čase vyvíjí dle následujícího parametrického předpisu.
+                    \[
+                    \begin{aligned}
+                    R(\eta) =&\, \frac{R_0}{2}\left(1+\cos \eta\right) \\
+                    \tau(\eta) =&\, M\left(\frac{R_0}{2M}\right)^{3/2}\left(\eta + \sin \eta\right) 
+                    \end{aligned}
+                    \]
+                    
                 </p>
 
                 <a
@@ -201,24 +209,25 @@
             <!-- VIDEO V POSTRANNÍM PANELU -->
             <aside class="project-detail-sidebar">
 
-                <div class="project-video-card">
+                    <div class="project-video-card">
 
-                    <h3>Simulace</h3>
+    <h3>Numerická simulace</h3>
 
-                    <div class="project-video">
-                        <iframe
-                            src="https://www.youtube.com/embed/W30WZ3AIvUs"
-                            title="Simulace vývoje křivosti"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            allowfullscreen>
-                        </iframe>
-                    </div>
+    <div class="project-video">
+        <video controls playsinline preload="metadata">
+            <source
+                src="../videos/simulation.mp4"
+                type="video/mp4"
+            >
+            Váš prohlížeč nepodporuje přehrávání videa.
+        </video>
+    </div>
 
-                    <p>
-                        Animace numerické simulace časového vývoje
-                        křivosti v Oppenheimerově–Snyderově prostoročase.
-                    </p>
+    <p>
+        Časový vývoj křivosti v Oppenheimerově–Snyderově prostoročase.
+    </p>
 
+    </div>
                 </div>
 
             </aside>
