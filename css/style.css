@@ -1568,3 +1568,136 @@ nav .language-switch:hover {
     }
 }
 
+
+/* PRAVÝ SLOUPEC – INTERAKTIVNÍ SIMULACE */
+
+.simulation-sidebar {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    align-self: start;
+}
+
+.simulation-sidebar h2 {
+    margin-top: 0;
+    font-size: 1.5rem;
+}
+
+.simulation-sidebar > p {
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+.simulation-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.simulation-controls label {
+    color: var(--text);
+    font-weight: 600;
+}
+
+#beta-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 14px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+}
+
+#beta-input:focus {
+    border-color: var(--blue);
+}
+
+#generate-button {
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--blue), #2563eb);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+    transition: all 0.25s ease;
+}
+
+#generate-button:hover {
+    background: linear-gradient(135deg, var(--blue-light), var(--blue));
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
+    transform: translateY(-2px);
+}
+
+#generate-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+    box-shadow: none;
+}
+
+#simulation-status {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 18px 0;
+}
+
+#download-button {
+    display: inline-block;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+#download-button[hidden] {
+    display: none;
+}
+
+/* GRAF POD OVLÁDÁNÍM */
+
+.simulation-result {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-top: 25px;
+}
+
+.simulation-result h3 {
+    font-size: 1.15rem;
+    margin-bottom: 15px;
+}
+
+#plot-container {
+    width: 100%;
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+}
+
+#plot-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* MOBILNÍ ZOBRAZENÍ */
+
+@media (max-width: 850px) {
+    .project-detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .simulation-sidebar {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
