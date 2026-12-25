@@ -1345,6 +1345,34 @@ nav .language-switch:hover {
     border: none;
     font-family: inherit;
     font-size: 0.95rem;
+    font-weight: 600;
+
+    background: linear-gradient(135deg, var(--blue), #2563eb);
+    color: white;
+
+    padding: 12px 24px;
+    border-radius: 8px;
+
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+    transition: all 0.25s ease;
+}
+
+#generate-button:hover {
+    background: linear-gradient(135deg, var(--blue-light), var(--blue));
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
+    transform: translateY(-2px);
+}
+
+#generate-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.2);
+}
+
+#generate-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+    box-shadow: none;
 }
 
 #simulation-status {
