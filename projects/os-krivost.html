@@ -106,10 +106,10 @@
 
                 <p>
                     Jednou z veličin, které lze při studiu geometrie
-                    prostoročasu sledovat, je například Kretschmannův
-                    invariant definovaný jako
+                    prostoročasu sledovat, je například <b><i>Kretschmannův
+                    invariant</i></b> definovaný jako
                     \[
-                    \mathcal{K} = R_{\mu\nu\rho\sigma}
+                    \mathcal{K} := R_{\mu\nu\rho\sigma}
                     R^{\mu\nu\rho\sigma}.
                     \]
                     Tato veličina představuje skalární invariant
@@ -143,7 +143,7 @@
                     V simulaci proto zobrazujeme pomocí barevné škály časově závislé prostorové rozložení tohoto křivostního invariantu \(z\).
                 </p>
                 <p>
-                    Dalším křivostním invariantem, který je dobré zkoumat, je „kvadrát Weylova tenzoru“ \(C_{\mu\nu\rho\sigma}
+                    Dalším křivostním invariantem, který je dobré zkoumat, je <i><b>„kvadrát Weylova tenzoru“</b></i> \(C_{\mu\nu\rho\sigma}
                     C^{\mu\nu\rho\sigma}\). Vnitřní region je konformně plochý, jako každé FLRW řešení. Platí identiticky \(C_{\mu\nu\rho\sigma} = 0\). Ve vakuu s
                     \(\Lambda = 0\) se Weylův tenzor shoduje s Riemannovým a tedy dohromady máme
                     \[
@@ -155,7 +155,7 @@
                     Skok na \(\mathcal{B}^3\) je ještě větší než u Kretschmannova invariantu.
                 </p>
                 <p>
-                Poslední sadu křivostních invariantů, které si zde představíme, jsou Weylovy skaláry. Pro vnitřní region vycházejí všechny jako nulové (jelikož Weylův tenzor je nulový).
+                Poslední sadu křivostních invariantů, které si zde představíme, jsou <i><b>Weylovy skaláry</b></i>. Pro vnitřní region vycházejí všechny jako nulové (jelikož Weylův tenzor je nulový).
                 Vnitřní část prostoročasu je tedy algebraického typu <b>O</b> dle Petrovovy klasifikace. U vnější části se dají vhodnou volbou NP tetrády \(\{k, l , m , \bar{m}\}\) redukovat
                 Weylovy skaláry na nulu až na jeden, konkrétně \(\Psi_2 = - M/r^3\). Vnější oblast je tedy typu <b>D</b>. Takovou kanonickou volbou je následující sada.
                     \[
@@ -179,10 +179,11 @@
                     \[
                     \begin{aligned}
                     R(\eta) =&\, \frac{R_0}{2}\left(1+\cos \eta\right) \\
-                    \tau(\eta) =&\, M\left(\frac{R_0}{2M}\right)^{3/2}\left(\eta + \sin \eta\right) 
+                    \tau(\eta) =&\, \frac{R_0}{2}\sqrt{\frac{R_0}{2M}}\left(\eta + \sin \eta\right) 
                     \end{aligned}
                     \]
-                    
+                    Zároveň během animace je možné sledovat hodnoty aktuálního času \(\tau\), poloměru \(R\) a křivosti \(z\) vnitřního regionu (která je v daném čase \(\tau\)
+                    všude konstatní, jak vyplývá z rovnic výše).
                 </p>
 
                 <a
@@ -194,14 +195,6 @@
                     <i class="fa-brands fa-github"></i>
                     Zobrazit zdrojový kód na GitHubu ↗
                 </a>
-
-
-                <h2>Výsledky</h2>
-
-                <p>
-                    Níže uvedená animace zachycuje časový vývoj
-                    sledované veličiny v průběhu simulace.
-                </p>
 
             </article>
 
