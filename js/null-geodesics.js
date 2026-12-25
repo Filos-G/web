@@ -298,7 +298,7 @@ ax.plot(
 
 ax.text(
     2.3, 0.95,
-    rf"${geometry}$",
+    rf"$\{{geometry}}$",
     transform=ax.get_xaxis_transform(),
     fontsize=20,
     ha="center",
@@ -307,7 +307,7 @@ ax.text(
 
 ax.text(
     0.95, 0.95,
-    rf"$\\beta = {beta:.2f}$",
+    rf"$\\beta = {{beta:.2f}}$",
     transform=ax.transAxes,
     fontsize=20,
     ha="right",
