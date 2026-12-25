@@ -1,6 +1,7 @@
 // =====================================
 // NULOVÉ GEODETIKY – INTERAKTIVNÍ SIMULACE
 // =====================================
+console.log("Nulové geodetiky: JavaScript byl načten.");
 
 let pyodide = null;
 
@@ -421,4 +422,5 @@ generateButton.addEventListener("click", async () => {
     }
 
 });
-```
+
+console.log("Tlačítko:", generateButton);
