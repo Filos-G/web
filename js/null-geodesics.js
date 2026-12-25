@@ -37,7 +37,7 @@ async function initializePython() {
 // 2. PYTHONOVÝ VÝPOČET
 // =====================================
 
-const pythonCode = `
+const pythonCode = String.raw`
 import numpy as np
 import matplotlib.pyplot as plt
 import io
@@ -50,147 +50,93 @@ import base64
 beta = float(beta_js)
 
 R = 5
+k = 2/R - beta**2
 m = 10
 
-critical_beta = np.sqrt(2/R)
-k = 2/R - beta**2
-
-# Rozlišení geodetik
-n = 100
-
-fig, ax = plt.subplots(figsize=(8, 8))
-
-all_y = []
-
+plt.figure(figsize=(8, 8))
 
 # =====================================
 # VÝVOJOVÁ FUNKCE FLRW
 # =====================================
 
-if beta < critical_beta - 1e-10:
-
-    # Uzavřený případ: k > 0
-
-    geometry = "S^3"
+if beta < np.sqrt(2/R):
 
     Ra = 2/k
 
-    def tau_background(x, rm):
-
-        x = np.asarray(x)
-
-        z = np.clip(x/rm, 0, 1)
-
-        return np.sqrt(Ra**3/2) * (
-            np.arccos(np.sqrt(z))
-            + np.sqrt(z)*np.sqrt(1-z)
+    def tau(x, rm):
+        return np.sqrt(Ra**3/2)*(
+            np.arccos(np.sqrt(x/rm))
+            + np.sqrt(x/rm)*np.sqrt(1-x/rm)
             - np.arccos(np.sqrt(R/Ra))
             - np.sqrt(R/Ra)*np.sqrt(1-R/Ra)
         )
 
-    # Pozadí
-    for i in range(1, m+1):
-
-        rp = i/m*Ra
-
-        x = np.linspace(0, min(R, rp), 1000)
-
-        y = tau_background(x, rp)
-
-        ax.plot(x, y, "m")
-        all_y.extend(y.tolist())
-
     x = np.linspace(0, R, 1000)
 
-    y = tau_background(x, Ra)
+    # i=0 vynecháváme, protože rm=0 není definováno
+    for i in range(1, m+1):
+        y = tau(x, i/m*Ra)
+        plt.plot(x, y, "m")
 
-    ax.fill_between(x, y, alpha=0.15, color="m")
+    plt.fill_between(x, tau(x, Ra), alpha=0.15, color="m")
 
-    all_y.extend(y.tolist())
+    plt.ylim(0, tau(0, Ra)*1.67)
 
-    horizon = float(tau_background(np.array([2.0]), Ra)[0])
+    horizon = tau(2, Ra)
+    x1, y1 = [2, 2], [horizon, tau(0, Ra)*2]
+
+    plt.plot(x1, y1, linestyle="--", color="k")
 
 
-elif beta > critical_beta + 1e-10:
+elif beta > np.sqrt(2/R):
 
-    # Otevřený případ: k < 0
-
-    geometry = "H^3"
-
-    Ra = 0
-
-    q = beta**2*R - 2
-
-    def tau_background(x, rp):
-
-        x = np.asarray(x)
-
-        z = x/rp
-
-        return -q**(-1.5) * (
-            np.sqrt((q*z)**2 + 2*z*q)
-            - np.arccosh(q*z + 1)
-            - np.sqrt(q**2 + 2*q)
+    def tau(x, rp):
+        return -np.sqrt(beta**2-2/R)**(-3)*(
+            np.sqrt(((beta**2*R-2)*x/rp)**2
+            + 2*x/rp*(beta**2*R-2))
+            - np.arccosh((beta**2*R-2)*x/rp + 1)
+            - np.sqrt((beta**2*R-2)**2 + 2*(beta**2*R-2))
             + np.arccosh(beta**2*R - 1)
         )
 
-    for i in range(1, m+1):
-
-        rp = i/m*R
-
-        x = np.linspace(0, R, 1000)
-
-        y = tau_background(x, rp)
-
-        ax.plot(x, y, "m")
-        all_y.extend(y.tolist())
-
     x = np.linspace(0, R, 1000)
 
-    y = tau_background(x, R)
+    for i in range(1, m+1):
+        y = tau(x, i/m*R)
+        plt.plot(x, y, "m")
 
-    ax.fill_between(x, y, alpha=0.15, color="m")
+    plt.fill_between(x, tau(x, R), alpha=0.15, color="m")
 
-    all_y.extend(y.tolist())
+    plt.ylim(0, tau(0, R)*1.67)
 
-    horizon = float(tau_background(np.array([2.0]), R)[0])
+    horizon = tau(2, R)
+    x1, y1 = [2, 2], [horizon, tau(0, R)*2]
+
+    plt.plot(x1, y1, linestyle="--", color="k")
 
 
 else:
 
-    # Plochý případ: k = 0
-
-    geometry = "E^3"
-
-    Ra = 0
-
-    def tau_background(x, rp):
-
+    def tau(x, rp):
         return (
             -2/3*rp/np.sqrt(2/rp)*(x/rp)**(3/2)
             + 2/3*rp/np.sqrt(2/rp)
         )
 
-    for i in range(1, m+1):
-
-        rp = i/m*R
-
-        x = np.linspace(0, R, 1000)
-
-        y = tau_background(x, rp)
-
-        ax.plot(x, y, "m")
-        all_y.extend(y.tolist())
-
     x = np.linspace(0, R, 1000)
 
-    y = tau_background(x, R)
+    for i in range(1, m+1):
+        y = tau(x, i/m*R)
+        plt.plot(x, y, "m")
 
-    ax.fill_between(x, y, alpha=0.15, color="m")
+    plt.fill_between(x, tau(x, R), alpha=0.15, color="m")
 
-    all_y.extend(y.tolist())
+    plt.ylim(0, tau(0, R)*1.67)
 
-    horizon = float(tau_background(np.array([2.0]), R)[0])
+    horizon = tau(2, R)
+    x1, y1 = [2, 2], [horizon, tau(0, R)*2]
+
+    plt.plot(x1, y1, linestyle="--", color="k")
 
 
 # =====================================
@@ -203,22 +149,26 @@ for i in range(10):
     taumin = 0
     rmax = R
 
+    n = 100
+
+    dr = (rmax-rmin)/n
+
     rhat_values = np.linspace(rmin, rmax, n)
 
-    tau_geo = 0
+    tau_geo = taumin
 
     geodesic_tau = []
     geodesic_r = []
 
     for rhat in rhat_values:
 
-        if beta < critical_beta - 1e-10:
+        if beta < np.sqrt(2/R):
 
             etamin = np.arccos(1-R*beta**2)
 
             eta = (
-                np.arcsin(np.clip(np.sqrt(k)*rhat/R, -1, 1))
-                - np.arcsin(np.clip(np.sqrt(k)*rmin/R, -1, 1))
+                np.arcsin(np.sqrt(k)*rhat/R)
+                - np.arcsin(np.sqrt(k)*rmin/R)
                 + etamin
             )
 
@@ -231,8 +181,7 @@ for i in range(10):
             geodesic_tau.append(tau_geo)
             geodesic_r.append(rhat*A)
 
-
-        elif beta > critical_beta + 1e-10:
+        elif beta > np.sqrt(2/R):
 
             etamin = np.arccosh(R*beta**2-1)
 
@@ -251,7 +200,6 @@ for i in range(10):
             geodesic_tau.append(tau_geo)
             geodesic_r.append(rhat*A)
 
-
         else:
 
             A = (1-3/np.sqrt(2*R**3)*tau_geo)**(2/3)
@@ -265,85 +213,54 @@ for i in range(10):
 
             tau_geo += dtau*(rmax-rmin)/n
 
-
-    ax.plot(
+    plt.plot(
         geodesic_r,
         geodesic_tau,
         linewidth=1.5,
         color="orange"
     )
 
-    all_y.extend(geodesic_tau)
-
 
 # =====================================
-# ÚPRAVA GRAFU
+# POPISKY A VZHLED GRAFU
 # =====================================
 
-ax.set_xlim(0, 6)
-
-y_top = max(
-    [y for y in all_y if np.isfinite(y)] + [horizon, 1]
-) * 1.67
-
-ax.set_ylim(0, y_top)
-
-# Horizont
-ax.plot(
-    [2, 2],
-    [horizon, y_top],
-    linestyle="--",
-    color="black"
-)
-
-ax.text(
-    2.3, 0.95,
-    r"$" + geometry + r"$",
-    transform=ax.get_xaxis_transform(),
-    fontsize=20,
-    ha="center",
-    va="top"
-)
-
-ax.text(
+plt.text(
     0.95, 0.95,
-    r"$\beta = " + f"{beta:.2f}" + r"$",
-    transform=ax.transAxes,
+    rf"$\beta = {beta}$",
+    transform=plt.gca().transAxes,
     fontsize=20,
     ha="right",
     va="top"
 )
 
-ax.set_yticks(ax.get_yticks())
-ax.tick_params(axis="both", labelsize=15)
+plt.xlim(0, 6)
 
-ax.grid(
-    True,
-    linestyle="-",
-    linewidth=0.5,
-    alpha=0.25
-)
+plt.yticks(fontsize="15")
+plt.xticks(fontsize="15")
 
-ax.set_xlabel(r"$\\frac{r}{M}$", fontsize=30)
-ax.set_ylabel(r"$\\frac{\\tau}{M}$", fontsize=30)
+plt.grid(True, linestyle="-", linewidth=0.5, alpha=0.25)
 
-fig.tight_layout()
+plt.legend()
+
+plt.xlabel(r"$\frac{r}{M}$", fontsize="30")
+plt.ylabel(r"$\frac{\tau}{M}$", fontsize="30")
 
 
 # =====================================
-# EXPORT DO PNG
+# EXPORT PNG PRO JAVASCRIPT
 # =====================================
 
 buffer = io.BytesIO()
 
-fig.savefig(
+plt.savefig(
     buffer,
     format="png",
     dpi=180,
     bbox_inches="tight"
 )
 
-plt.close(fig)
+plt.close()
 
 buffer.seek(0)
 
@@ -353,7 +270,6 @@ png_base64 = base64.b64encode(
 
 png_base64
 `;
-
 
 // =====================================
 // 3. GENEROVÁNÍ GRAFU
