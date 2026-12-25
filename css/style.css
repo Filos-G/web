@@ -1422,3 +1422,149 @@ nav .language-switch:hover {
         width: 100%;
     }
 }
+
+
+/* ROZLOŽENÍ SIMULACE */
+
+.simulation-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.8fr);
+    gap: 35px;
+    margin-top: 35px;
+    align-items: start;
+}
+
+.simulation-description {
+    min-width: 0;
+}
+
+.simulation-sidebar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.simulation-sidebar h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.simulation-sidebar p {
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+.simulation-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.simulation-controls label {
+    color: var(--text);
+    font-weight: 600;
+}
+
+#beta-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 14px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+}
+
+#beta-input:focus {
+    border-color: var(--blue);
+}
+
+#generate-button {
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--blue), #2563eb);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+    transition: all 0.25s ease;
+}
+
+#generate-button:hover {
+    background: linear-gradient(135deg, var(--blue-light), var(--blue));
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
+    transform: translateY(-2px);
+}
+
+#generate-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+    box-shadow: none;
+}
+
+#simulation-status {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 18px 0;
+}
+
+#download-button {
+    display: inline-block;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+#download-button[hidden] {
+    display: none;
+}
+
+/* VÝSLEDNÝ GRAF */
+
+.simulation-result {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border);
+    padding-top: 25px;
+    margin-top: 5px;
+}
+
+.simulation-result h3 {
+    margin-bottom: 15px;
+}
+
+#plot-container {
+    width: 100%;
+    margin: 25px 0;
+    display: flex;
+    justify-content: center;
+}
+
+#plot-container img {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* MOBILNÍ ZOBRAZENÍ */
+
+@media (max-width: 750px) {
+    .simulation-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .simulation-result {
+        grid-column: 1;
+    }
+}
+
