@@ -279,9 +279,9 @@ generateButton.addEventListener("click", async () => {
 
     const beta = Number(betaInput.value);
 
-    if (!Number.isFinite(beta) || beta < 0 || beta > 2) {
+    if (!Number.isFinite(beta) || beta < 0) {
         statusElement.textContent =
-            "Zadejte hodnotu β v rozsahu 0 až 2.";
+            "Zadejte nezápornou hodnotu β.";
         return;
     }
 
