@@ -85,47 +85,76 @@
                 graf nulových geodetik.
             </p>
 
-            <div id="simulation">
+         
+<div class="simulation-layout">
 
-                <div class="simulation-controls">
+    <!-- Levá část: teoretický popis -->
+    <div class="simulation-description">
+        <h2>Teoretický popis</h2>
 
-                    <label for="beta-input">
-                        Parametr β:
-                    </label>
+        <p>
+            Zde můžeš vysvětlit fyzikální model, počáteční podmínky
+            a význam parametru β.
+        </p>
 
-                    <input
-                        type="number"
-                        id="beta-input"
-                        min="0"
-                        step="0.01"
-                        value="1"
-                    >
+        <div class="equation">
+            \[
+            k = \frac{2}{R} - \beta^2
+            \]
+        </div>
 
-                    <button id="generate-button" class="project-link">
-                        Vygenerovat graf
-                    </button>
+        <p>
+            Podle hodnoty parametru β rozlišujeme tři případy:
+            uzavřenou, plochou a otevřenou geometrii.
+        </p>
 
-                </div>
+        <!-- Sem můžeš později přidat další text a rovnice -->
+    </div>
 
-                <div id="simulation-status">
-                    Simulace zatím nebyla spuštěna.
-                </div>
+    <!-- Pravá část: ovládání simulace -->
+    <aside class="simulation-sidebar">
+        <h3>Numerická simulace</h3>
 
-                <div id="plot-container">
-                    <!-- Zde se zobrazí vygenerovaný graf -->
-                </div>
+        <p>Zvol hodnotu parametru β:</p>
 
-                <a
-                    id="download-button"
-                    class="project-link"
-                    href="#"
-                    download="null-geodesics-beta-1.00.png"
-                    hidden
-                >
-                    Stáhnout PNG
-                </a>
+        <div class="simulation-controls">
+            <label for="beta-input">β:</label>
 
-            </div>
+            <input
+                type="number"
+                id="beta-input"
+                min="0"
+                step="0.01"
+                value="1"
+            >
+
+            <button id="generate-button" class="project-link">
+                Vygenerovat graf
+            </button>
+        </div>
+
+        <div id="simulation-status">
+            Simulace zatím nebyla spuštěna.
+        </div>
+
+        <a
+            id="download-button"
+            class="project-link"
+            href="#"
+            download="null-geodesics-beta-1.00.png"
+            hidden
+        >
+            Stáhnout PNG
+        </a>
+    </aside>
+
+    <!-- Graf přes celou šířku -->
+    <div class="simulation-result">
+        <h3>Výsledek simulace</h3>
+        <div id="plot-container"></div>
+    </div>
+
+</div>
 
         </div>
 
