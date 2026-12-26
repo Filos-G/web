@@ -57,13 +57,16 @@
 
     <article class="project-detail-content">
 
-            <h2>O simulaci</h2>
+            <h2>O projektu</h2>
 
             <p>
                 Tato simulace znázorňuje vycházející radiální nulové geodetiky v Oppenheimerově–Snyderově prostoročase.
 
                 Simulaci dokonce provádíme pro rozšířený Oppenheimerův–Snyderův model, který uvažuje i obecnou počáteční rychlost \(\beta\). 
             </p>
+        <p>
+            <b>Poznámka:</b> <i>Projekt využívá mnoho analytických vztahů odvozených v rámci projektu TODO ref. Hodí se tak přečíst si napřed přávě o tomto projektu, alespoň přehledově.</i>
+        </p>
 
             <h2>Teoretické pozadí</h2>
 
@@ -72,12 +75,30 @@
                 \[
                 \mathrm{d}s_\text{in}^2 = -\mathrm{d}\tau^2 + A^2(\tau)\frac{\mathrm{d}\hat{r}^2}{1+\left(\beta^2 - \frac{2M}{R_0}\right)\frac{\hat{r}^2}{R_0^2}} + r^2(\tau,\hat{r})\,\mathrm{d}\Omega^2\,,
                 \]
-                která je detailně popsána a odvozena v projektu TODO reference!.
+                která je detailně popsána a odvozena v projektu TODO reference!. Důvodem, proč nepopisujeme i oblast vnější je problém souřadnicové volby. Vnitřní oblast popisujeme časovou souřadnicí vlastního času prachových částic.
+                Tato souřadnice se špatně rozšiřuje na vnější oblast, ale hlavně i nejednoznačně, neboť volba nějaké referenční kongruence geodetik je silně arbitrární. Nicméně vnitřní oblast je ta zajímavější a rozšíření na vnější
+                by nepřineslo mnoho zajímavých informací (jedná se o známý Schwarzschildův prostoročas), proto se soustředíme primárně na region vnitřní v závislosti na počáteční rychlosti, která přináší vskutku zajímavé výsledky.
 
                 Následně uvalíme na prostoročasový interval uražený popisovaným světlem 2 restrikce. Zaprvé \(\mathrm{d}\Omega = 0\) (kvůli radiálnímu pohybu) a zadruhé \(\mathrm{d}s = 0\)
                 kvůli nulovému pohybu. Tím získáme diferenciální pohybovou rovnici pro funkci \(\hat{r}(\tau)\), kterou numericky interujeme. Výsledný graf ovšem zobrazuje souřadnice
                 \(\{r, \tau\}\), je tedy potřeba ještě udělat jednoduchý přepočet dle vztahu \(r = \hat{r}A(\tau)\).
             </p>
+
+        <h2>Numerická simulace</h2>
+
+        <p>
+            V rámci simulace je nejprve potřeba vykreslit trajektorie prachových částic, abychom si vizualizovali samotný kolaps. Ty si ovšem (z definice souřadnice \(\hat{r}\)) zachovávají konstantní souřadnici \(\hat{r}\). Je třeba tedy
+            vyřešit pouze závislost \(A(\tau)\), kterou neznáme explicitně. Kupodivu ale dokážeme explicitně analyticky určit závislost \(\tau(A)\), což je vidět na rovnicích z projektu TODO ref!
+            Tohoto faktu využijeme při konstrukci prachových geodetik. Akorát je v rámci programu potřeba rozlišit ony tři případy (\(K=1,0,-1\)).
+        </p>
+        <p>
+            Tak jednoduché to ovšem není v přpípadě popisu nulových geodetik, kde expanzní faktor \(A(\tau)\) je třeba ještě vynásobit funkcí \(\hat{r}(\tau)\). My však přejdeme do souřadnic, v nichž je pohyb
+            analyticky integrovatelný. Těmito souřadnicemi budou konformní čas \(\eta\) v závislosti na \(\hat{r}\). Následně rozdělíme interval hodnot \(\hat{r}\) (který je pro všechny geodetiky stejný: \([0,R_0]\))
+            ekvidistantně a pro každou hodnotu napočítáme příslušnou hodnotu parametru \(eta\) a pomocí něj určíme i \(A(\eta)\) a \(\tau(\eta)\), následně jen expanzní faktor přenásobíme aktuální hodnotou \(\hat{r}\).
+            Takto si pomocí cyklu vygenerujeme několik hodnot na parametrizaci geodetiky v \((\tau, r)\) souřadnicích.
+
+        </p>
+        
 
     </article>
 
