@@ -95,7 +95,7 @@
             Tak jednoduché to ovšem není v přpípadě popisu nulových geodetik, kde expanzní faktor \(A(\tau)\) je třeba ještě vynásobit funkcí \(\hat{r}(\tau)\). My však přejdeme do souřadnic, v nichž je pohyb
             analyticky integrovatelný. Těmito souřadnicemi budou konformní čas \(\eta\) v závislosti na \(\hat{r}\). Pohybová rovnice vycházejících radiálních geodetik v těchto souřadnicích vypadá jako  
             \[
-            \frac{\mathrm{d}\eta}{\d \hat{r}} = \frac{1}{\sqrt{1+\left(\beta^2 - \dfrac{2M}{R_0}\right)\dfrac{\hat{r}^2}{R_0^2}}}\,,
+            \frac{\mathrm{d}\eta}{\mathrm{d} \hat{r}} = \frac{1}{\sqrt{1+\left(\beta^2 - \dfrac{2M}{R_0}\right)\dfrac{\hat{r}^2}{R_0^2}}}\,,
             \]
             což je snadno integrovatelná rovnice.
             
@@ -122,7 +122,15 @@
         </a>
 
         <h2>Diskuze výsledků</h2>
-        
+        Z teoretických úvah máme nějaká očekávání od grafických výsledků, které by měla simulace dát. A skutečně v mnoha případech pozorujeme naplnění těchto očekávání.
+        <ul>
+            <li>Nulové geodetiky, které vyletují z prachové koule ve vzdálenosti \(r = 2M\) by měly na diagramu při protnutí hranice \(\mathcal{B}^3\) mířit svisle vzhůru a 
+            hladce navazovat na čárkovanou linii horizontu. To se také skutečně děje, stačí zadat třeba \(\beta = 1\) a je vidět, jak druhá světelná geodetika se hladce propojí
+                s čárkovanou polopřímkou.</li>
+            <li>V projektu TODO ref. UR jsme zjistili, že v případě \(\beta \to \infty\) by se měly vycházející radiální nulové geodetiky „narovnat“ (být popsány rovnicí \(r=\mathrm{const}.\))
+            A skutečně. Stačí postupně zadávat větší a větší hodnoty počáteční rychlosti a už někdy od hodnoty \(\beta = 300\) jsou geodetiky v diagramu prakticky svislé.
+            </li>
+        </ul>
 
     </article>
 
