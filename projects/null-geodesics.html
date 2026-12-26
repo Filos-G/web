@@ -73,7 +73,7 @@
             <p>
                 Šíření geodetik provádíme pouze pro vnitřní oblast, kterou máme popsanou metrikou
                 \[
-                \mathrm{d}s_\text{in}^2 = -\mathrm{d}\tau^2 + A^2(\tau)\frac{\mathrm{d}\hat{r}^2}{1+\left(\beta^2 - \frac{2M}{R_0}\right)\frac{\hat{r}^2}{R_0^2}} + r^2(\tau,\hat{r})\,\mathrm{d}\Omega^2\,,
+                \mathrm{d}s_\text{in}^2 = -\mathrm{d}\tau^2 + A^2(\tau)\frac{\mathrm{d}\hat{r}^2}{1+\left(\beta^2 - \dfrac{2M}{R_0}\right)\dfrac{\hat{r}^2}{R_0^2}} + r^2(\tau,\hat{r})\,\mathrm{d}\Omega^2\,,
                 \]
                 která je detailně popsána a odvozena v projektu TODO reference!. Důvodem, proč nepopisujeme i oblast vnější je problém souřadnicové volby. Vnitřní oblast popisujeme časovou souřadnicí vlastního času prachových částic.
                 Tato souřadnice se špatně rozšiřuje na vnější oblast, ale hlavně i nejednoznačně, neboť volba nějaké referenční kongruence geodetik je silně arbitrární. Nicméně vnitřní oblast je ta zajímavější a rozšíření na vnější
@@ -93,11 +93,26 @@
         </p>
         <p>
             Tak jednoduché to ovšem není v přpípadě popisu nulových geodetik, kde expanzní faktor \(A(\tau)\) je třeba ještě vynásobit funkcí \(\hat{r}(\tau)\). My však přejdeme do souřadnic, v nichž je pohyb
-            analyticky integrovatelný. Těmito souřadnicemi budou konformní čas \(\eta\) v závislosti na \(\hat{r}\). Následně rozdělíme interval hodnot \(\hat{r}\) (který je pro všechny geodetiky stejný: \([0,R_0]\))
+            analyticky integrovatelný. Těmito souřadnicemi budou konformní čas \(\eta\) v závislosti na \(\hat{r}\). Pohybová rovnice vycházejících radiálních geodetik v těchto souřadnicích vypadá jako  
+            \[
+            \frac{\mathrm{d}\eta}{\d \hat{r}} = \frac{1}{\sqrt{1+\left(\beta^2 - \dfrac{2M}{R_0}\right)\dfrac{\hat{r}^2}{R_0^2}}}\,,
+            \]
+            což je snadno integrovatelná rovnice.
+            
+            Následně rozdělíme interval hodnot \(\hat{r}\) (který je pro všechny geodetiky stejný: \([0,R_0]\))
             ekvidistantně a pro každou hodnotu napočítáme příslušnou hodnotu parametru \(eta\) a pomocí něj určíme i \(A(\eta)\) a \(\tau(\eta)\), následně jen expanzní faktor přenásobíme aktuální hodnotou \(\hat{r}\).
             Takto si pomocí cyklu vygenerujeme několik hodnot na parametrizaci geodetiky v \((\tau, r)\) souřadnicích.
 
+            Pro případ \(K=0\) je analytický předpis \(A(\tau)\) znám, takže jsme mohli přepočet přes konfrmní čas vynechat.
         </p>
+        <p>
+        Simulace používá zafixovaný počáteční poloměr prachové koule \(R_0 = 5M\), na kterém jsou všechny relativistické efekty nelépe vidět. Čárkovaně je také znázorněna
+       časupodobná nadplocha horizontu událostí.
+        </p>
+        <p>
+        Pro generování byl použit Python skript, takřka stejný (až na detaily související s implementací do Javascriptu) jako níže dostupný.
+        </p>
+        
         
 
     </article>
