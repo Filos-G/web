@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vývoj MOTS v Oppenheimerově–Snyderově prostoročase | Michal Stroff</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- MathJax pro vykreslování LaTeX rovnic -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+
+    <script
+        id="MathJax-script"
+        async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="../index.html" class="logo">MS<span>.</span></a>
+
+            <nav>
+                <a href="../index.html">Úvod</a>
+                <a href="../prednasky.html">Přednášky</a>
+                <a href="../skripta.html">Skripta</a>
+                <a href="../projekty.html" class="active">Projekty</a>
+                <a href="../en/projects/mott_en.html"
+                   class="language-switch"
+                   data-language="en">EN 🇬🇧</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HLAVIČKA PROJEKTU -->
+        <section class="project-detail-intro">
+            <div class="project-detail-container">
+
+                <a href="../projekty.html" class="back-link">
+                    ← Zpět na projekty
+                </a>
+
+                <span class="project-category">Numerická relativita</span>
+
+                <h1>
+                    Vývoj křivosti v Oppenheimerově–Snyderově prostoročase
+                </h1>
+
+                <p>
+                    Numerická simulace vývoje MOTS (<i>marginally outer trapped surface</i>) křivosti
+                    v prostoročase popisujícím gravitační kolaps
+                    homogenní kulové oblasti hmotného nekoherentního prachu.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- HLAVNÍ OBSAH -->
+        <section class="project-detail-layout">
+
+            <article class="project-detail-content">
+
+                <h2>O projektu</h2>
+
+                <p>
+                    Tento projekt se zabývá studiem časového vývoje
+                    MOTS (<i>marginally outer trapped surface</i>) neboli podobou MOTT (<i>marginally outer trapped tube</i>)
+                    v rámci prostoročasu Oppenheimerova–Snyderova modelu
+                    gravitačního kolapsu. Cílem je numericky
+                    analyzovat vlastnosti MOTT
+                    uvnitř kolabujcí prachové koule a zkoumat dopad tohoto objektu na kinematiku radiálně vycházejího světla.
+                </p>
+
+                <p>
+                    Simulace je implementována v jazyce Python.
+                    Výsledkem je prostoročasový diagram se zvýrazněnou vnitřní MOTT a sadou radiálně vycházejících nulových geodetik.
+                </p>
+
+
+                <h2>Teoretické pozadí</h2>
+                <p>
+                    \[
+                    \begin{aligned}
+                    k^\mu  =&\,(0, -1,0,0) \\
+                    l^\mu =&\,\left(1, \frac{1}{2} - \frac{M}{r},  0 , 0\right) \\
+                    m^\mu =&\,\frac{1}{\sqrt{2} r}\left(0,0,1 , \frac{\mathrm{i}}{\sin \theta}\right)\\
+                    \bar{m}^\mu =&\,\frac{1}{\sqrt{2} r}\left(0,0,1 , -\frac{\mathrm{i}}{\sin \theta}\right)
+                    \end{aligned}
+                    \]
+                </p>
+
+
+                <h2>Numerická simulace</h2>
+
+                <a
+                    href="https://github.com/Filos-G/codes/blob/main/oppenheimer-snyder/apparent_horizon.py"
+                    class="project-code-link"
+                    target="_blank"
+                    rel="noopener">
+
+                    <i class="fa-brands fa-github"></i>
+                    Zobrazit zdrojový kód na GitHubu ↗
+                </a>
+
+            </article>
+
+
+            <!-- VIDEO V POSTRANNÍM PANELU -->
+            <aside class="project-detail-sidebar">
+
+                    <div class="project-video-card">
+
+    <h3>Numerická simulace</h3>
+
+    <div class="project-video">
+        <video controls playsinline preload="metadata">
+            <source
+                src="../videos/simulation.mp4"
+                type="video/mp4"
+            >
+            Váš prohlížeč nepodporuje přehrávání videa.
+        </video>
+    </div>
+
+    <p>
+        Časový vývoj křivosti v Oppenheimerově–Snyderově prostoročase.
+    </p>
+
+    </div>
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>© 2026 Michal Stroff</p>
+    </footer>
+
+    <script src="../js/script.js"></script>
+
+    <!-- Font Awesome pro GitHub ikonu -->
+    <script src="https://kit.fontawesome.com/TVUJ_KIT.js"
+            crossorigin="anonymous"></script>
+
+</body>
+</html>
